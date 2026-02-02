@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from src.api.routes import products, compare
+from src.api.routes import products, compare, scrape
 
 # Main FastAPI application entry point
 # Registers API routes and provides basic service metadata
@@ -14,6 +14,9 @@ app.include_router(products.router, prefix="/products", tags=["Products"])
 
 # Register analytical comparison endpoint
 app.include_router(compare.router, prefix="/compare", tags=["Comparison"])
+
+# Register scraping endpoint
+app.include_router(scrape.router, prefix="/scrape", tags=["Scrape"])
 
 @app.get("/")
 def root():
