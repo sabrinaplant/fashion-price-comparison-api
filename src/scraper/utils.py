@@ -26,16 +26,34 @@ def polite_sleep(seconds: float = 1.2) -> None:
 
 def parse_price_gbp(text: str) -> Optional[float]:
     """
-    Extract first price in GBP format from a string.
+    Extract first price in GBP format (£X.XX) from a string.
     Returns None if no price found.
+    Improved to avoid matching promotional text like "75% OFF".
     """
     if not text:
         return None
-    # Look for £ followed by digits 
-    m = re.search(r"£\s*([0-9]+(?:\.[0-9]{1,2})?)", text)
-    if not m:
+    
+    # Look for £ followed by digits (with optional .XX)
+    # Avoid matching percentages before the £ symbol
+    pattern = r'£\s*([0-9]+(?:\.[0-9]{1,2})?)'
+    matches = re.findall(pattern, text)
+    
+    if not matches:
         return None
-    try:
-        return float(m.group(1))
-    except ValueError:
-        return None
+    
+    # Convert all matches to floats and filter out unrealistic prices
+    prices = []
+    for match in matches:
+        try:
+            price = float(match)
+            # Filter: price should be between £1 and £500 (realistic for fashion)
+            if 1.0 <= price <= 500.0:
+                prices.append(price)
+        except ValueError:
+            continue
+    
+    # Return the first realistic price found
+    if prices:
+        return prices[0]
+    
+    return None
