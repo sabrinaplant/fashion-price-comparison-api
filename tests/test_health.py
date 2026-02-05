@@ -1,8 +1,4 @@
-from fastapi.testclient import TestClient
-from src.api.main import app
-
-client = TestClient(app)
-
-def test_health():
-    r = client.get("/health")
-    assert r.status_code == 200
+def test_health_endpoint_returns_connected(client):
+    res = client.get("/health")
+    assert res.status_code == 200
+    assert res.json() == {"database": "connected"}
