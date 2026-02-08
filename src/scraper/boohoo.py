@@ -14,7 +14,7 @@ def _parse_sitemap_urls(xml_text: str, limit: int = 10) -> List[str]:
     urls: List[str] = []
     root = ET.fromstring(xml_text)
 
-    # Sitemap namespaces vary; we just find all tags ending with 'loc'
+    # Sitemap namespaces vary, im just finding all tags ending with 'loc'
     for el in root.iter():
         if el.tag.endswith("loc") and el.text:
             urls.append(el.text.strip())
@@ -59,7 +59,7 @@ def _extract_material_boohoo(soup: BeautifulSoup) -> Optional[str]:
     """
     text = soup.get_text(" ", strip=True)
 
-    # Method 1: Look for explicit labels like "Main:" / "Fabric:" / "Shell:"
+    # Method 1: Looking for explicit labels like "Main:" / "Fabric:" / "Shell:"
     main_pattern = r"(?:Main|Fabric|Shell):\s*(\d+%\s+[A-Za-z]+(?:\s*,?\s*\d+%\s+[A-Za-z]+)*)"
     match = re.search(main_pattern, text, re.IGNORECASE)
     if match:

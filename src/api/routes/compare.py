@@ -91,13 +91,22 @@ def compare_products(
         base_query += " AND ps.retailer = :retailer"
         params["retailer"] = retailer
 
-    # Sustainability filter (label)
+    # Sustainability filter - minimum threshold
     if min_sustainability:
-        valid_levels = ["High", "Medium", "Low", "Unknown"]
-        if min_sustainability in valid_levels:
-            base_query += " AND ps.sustainability_label = :min_sustainability"
-            params["min_sustainability"] = min_sustainability
-
+        sustainability_hierarchy = {
+            "High": ["High"],
+            "Medium": ["High", "Medium"],
+            "Low": ["High", "Medium", "Low"],
+            "Unknown": ["High", "Medium", "Low", "Unknown"]
+        }
+        
+        if min_sustainability in sustainability_hierarchy:
+            allowed_labels = sustainability_hierarchy[min_sustainability]
+            placeholders = ", ".join([f":sustainability_{i}" for i in range(len(allowed_labels))])
+            base_query += f" AND ps.sustainability_label IN ({placeholders})"
+            
+            for i, label in enumerate(allowed_labels):
+                params[f"sustainability_{i}"] = label
     # Optional brand score filter (works even if column is NULL everywhere)
     if brand_min_score is not None:
         # COALESCE makes NULL scores behave like 0, so filter is stable
