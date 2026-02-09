@@ -19,8 +19,8 @@ def fetch_html(url: str, timeout: int = 25) -> str:
 
 def polite_sleep(seconds: float = 1.2) -> None:
     """
-    Wait between requests to avoid hammering the server.
-    Being a good web citizen.
+    Wait between requests to avoid overwhelming the server.
+    Being a good web citizen!
     """
     time.sleep(seconds)
 
@@ -33,8 +33,7 @@ def parse_price_gbp(text: str) -> Optional[float]:
     if not text:
         return None
     
-    # Look for £ followed by digits (with optional .XX)
-    # Avoid matching percentages before the £ symbol
+   
     pattern = r'£\s*([0-9]+(?:\.[0-9]{1,2})?)'
     matches = re.findall(pattern, text)
     

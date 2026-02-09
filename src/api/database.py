@@ -10,7 +10,7 @@ load_dotenv()
 # Read database connection URL from environment variables
 DATABASE_URL = os.getenv("DATABASE_URL")
 
-# Create SQLAlchemy engine for PostgreSQL connection
+
 engine = create_engine(DATABASE_URL)
 
 # Session factory used across the application
@@ -18,7 +18,7 @@ SessionLocal = sessionmaker(bind=engine)
 
 def get_db():
     # Dependency that provides a database session per request
-    # Ensures connections are properly closed after use
+  
     db = SessionLocal()
     try:
         yield db

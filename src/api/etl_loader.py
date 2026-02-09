@@ -8,6 +8,7 @@ def upsert_brand(db: Session, brand_name: str) -> int:
     Insert brand if missing. Return brand_id.
     Assumes brand name is unique.
     """
+    # Insert brand or return existing ID if name already exists
     q = text("""
         INSERT INTO brands (name)
         VALUES (:name)
@@ -21,8 +22,8 @@ def upsert_product(db: Session, brand_id: int, product: Dict[str, Any]) -> int:
     """
     Upsert product on product_url. Return product_id.
     Assumes products(product_url) is unique.
-    NOTE: colour + size_range removed from schema.
     """
+    # Insert new product or update existing if product_url matches
     q = text("""
         INSERT INTO products
         (brand_id, retailer, name, category, material, product_url)
@@ -37,6 +38,7 @@ def upsert_product(db: Session, brand_id: int, product: Dict[str, Any]) -> int:
         RETURNING id;
     """)
 
+    # Extract product fields from dictionary
     params = {
         "brand_id": brand_id,
         "retailer": product.get("retailer"),
@@ -53,6 +55,7 @@ def insert_price_history(db: Session, product_id: int, price_gbp: float) -> None
     """
     Insert a new price snapshot for a product.
     """
+    # Always insert new price record with current timestamp
     q = text("""
         INSERT INTO price_history (product_id, price_gbp, scraped_at)
         VALUES (:product_id, :price_gbp, NOW());

@@ -15,7 +15,7 @@ def _classify_category(product_name: str) -> Optional[str]:
     Order matters - check more specific terms first.
     """
     name_lower = product_name.lower()
-
+# Check for specific product types first
     if "gift card" in name_lower:
         return "Gift Card"
     elif "dungaree" in name_lower:
@@ -42,6 +42,7 @@ def _extract_material_simple(soup: BeautifulSoup) -> Optional[str]:
     Looks for percentage + fabric keyword patterns.
     """
     text = soup.get_text(" ", strip=True)
+     # Search for percentage followed by fabric type ("100% ORGANIC COTTON")
 
     fabric_keywords = r"(?:cotton|polyester|elastane|organic|recycled|wool|linen|viscose|nylon|spandex|acrylic)"
     pattern = r"\d+%\s*" + fabric_keywords
@@ -52,7 +53,8 @@ def _extract_material_simple(soup: BeautifulSoup) -> Optional[str]:
         idx = text.lower().find(first_match.lower())
         if idx != -1:
             snippet = text[max(0, idx - 10): idx + 150]
-
+             # Stop at delimiters like "Colour:", "Size:" to avoid capturing extra text
+             
             comp_match = re.search(
                 r"(\d+%[^\.!?\n]+?)(?:\s+(?:Colour|Color|Size|UK|Variant|sold out))",
                 snippet,
@@ -67,10 +69,12 @@ def _extract_material_simple(soup: BeautifulSoup) -> Optional[str]:
                 else:
                     material = first_match
 
+            # Clean up emojis and normalize whitespace
             material = re.sub(r"(🌱|♻️|emoji|icon)", "", material)
             material = " ".join(material.split())
             return material[:120]
-
+        
+    # Fallback: look for "100% ORGANIC COTTON" or similar patterns
     organic_pattern = r"100%\s*(?:ORGANIC|Organic)?\s*(?:COTTON|Cotton|RECYCLED|Recycled)(?:\s+\w+)?"
     match = re.search(organic_pattern, text)
     if match:
@@ -92,6 +96,7 @@ def scrape_lucy_yak_collection(collection_url: str, limit: int = 10) -> List[Dic
     results: List[Dict] = []
     seen_urls = set()
 
+    # Find all product links on the collection page
     for a in soup.select('a[href*="/products/"]'):
         href = a.get("href")
         if not href:
@@ -108,6 +113,7 @@ def scrape_lucy_yak_collection(collection_url: str, limit: int = 10) -> List[Dic
         except Exception:
             continue
 
+        # Extract product name from <h1> tag
         name = None
         h1 = psoup.find("h1")
         if h1:

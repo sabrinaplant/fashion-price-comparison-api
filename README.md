@@ -59,4 +59,7 @@ uvicorn src.api.main:app --reload
 Swagger UI available at:
 http://127.0.0.1:8000/docs
 
+GitHub link:
+https://github.com/sabrinaplant/fashion-price-comparison-api.git
+
 This project was developed as a backend-focused prototype for my assessment. Sustainability scoring is indicative and rule-based.

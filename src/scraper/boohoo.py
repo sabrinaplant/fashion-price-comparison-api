@@ -105,7 +105,7 @@ def _extract_material_boohoo(soup: BeautifulSoup) -> Optional[str]:
 
 def _extract_price_from_jsonld(soup: BeautifulSoup) -> Optional[float]:
     """
-    Extract product price from JSON-LD (application/ld+json).
+    Extract product price from JSON-LD.
     This avoids accidentally capturing delivery fees like '£5'.
     """
     scripts = soup.find_all("script", {"type": "application/ld+json"})
@@ -155,10 +155,10 @@ def _extract_price_from_jsonld(soup: BeautifulSoup) -> Optional[float]:
 
 def scrape_boohoo_from_sitemap(sitemap_url: str, limit: int = 10) -> List[Dict]:
     """
-    Sitemap-first approach for Boohoo:
-    1) Fetch product sitemap XML
-    2) Extract first N product URLs
-    3) Visit each URL, scrape name + JSON-LD price + material + category
+    Sitemap approach for Boohoo:
+    - Fetch product sitemap XML
+    - Extract first N product URLs
+    - Visit each URL, scrape name + JSON-LD price + material + category
     """
     xml_text = fetch_html(sitemap_url)
     product_urls = _parse_sitemap_urls(xml_text, limit=limit)

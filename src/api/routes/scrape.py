@@ -35,11 +35,11 @@ def run_scrape(
     # Step 2: Transform & Load
     inserted = 0
     for item in items:
-        # Upsert brand first (returns brand_id)
+        # Upsert brand first 
         brand_id = upsert_brand(db, item["brand"])
-        # Upsert product (returns product_id)
+        # Upsert product 
         product_id = upsert_product(db, brand_id, item)
-        # Always insert a new price_history row (tracks historical pricing)
+        # Always insert a new price_history row 
         insert_price_history(db, product_id, item["price_gbp"])
         inserted += 1
 
