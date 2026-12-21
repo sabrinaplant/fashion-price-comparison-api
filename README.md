@@ -1,5 +1,6 @@
-
 # Fashion Price & Preference Comparison System
+
+A backend REST API that scrapes product data from fashion retailers (Lucy & Yak and Boohoo), stores it in a PostgreSQL database with price history, and lets you compare products by price, material and a simple sustainability indicator.
 
 ## Features
 - Web scraping–based data acquisition from multiple fashion retailers  
@@ -49,17 +50,42 @@ Prices are stored separately from products to avoid duplication and enable long-
 All endpoints are documented and testable via Swagger UI.
 
 
-## In order to run the project locally
+## Running the project locally
 
+You need Python 3 and a running PostgreSQL database.
+
+**1. Install the dependencies**
+
+```
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+```
+
+**2. Connect the database**
+
+Create a `.env` file in the project folder with your own database details (this file is not included in the repository):
+
+```
+DATABASE_URL=postgresql://your_user:your_password@localhost:5432/your_database
+```
+
+The database needs three tables: `brands`, `products` and `price_history` (see *Database Design* above).
+
+**3. Start the API**
+
+```
 uvicorn src.api.main:app --reload
+```
 
-Swagger UI available at:
-http://127.0.0.1:8000/docs
+Swagger UI is then available at http://127.0.0.1:8000/docs
 
-GitHub link:
-https://github.com/sabrinaplant/fashion-price-comparison-api.git
+**4. Run the tests**
+
+```
+pytest
+```
+
+The tests use a fake database, so they run without PostgreSQL.
 
 This project was developed as a backend-focused prototype for my assessment. Sustainability scoring is indicative and rule-based.
