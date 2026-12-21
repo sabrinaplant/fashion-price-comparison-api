@@ -2,6 +2,9 @@
 
 A backend REST API that scrapes product data from fashion retailers (Lucy & Yak and Boohoo), stores it in a PostgreSQL database with price history, and lets you compare products by price, material and a simple sustainability indicator.
 
+![Swagger UI showing the API endpoints](docs/swagger.png)
+*The interactive API documentation (Swagger UI), with endpoints for products, comparison and scraping.*
+
 ## Why this project matters
 
 Comparing clothes fairly is harder than it looks: prices change often, and the detail that matters most for sustainability, what a garment is actually made of, is buried on individual product pages. This API collects that data from a sustainability-focused brand (Lucy & Yak) and a fast-fashion retailer (Boohoo), tracks prices over time, and lets you compare products by price, material and a simple sustainability indicator, so cost and impact can be weighed up in one place.
